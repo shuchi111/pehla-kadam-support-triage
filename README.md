@@ -1,6 +1,6 @@
 # Pehla Kadam — Automated WhatsApp Support Triage
 
-First-pass WhatsApp support automation built for the **Beep Hiring Task (Gen AI Tools & Automation)**.
+First-pass WhatsApp support automation for Pehla Kadam (a fictional company).
 
 Tags all 200 Hinglish/English student messages into exactly one of the 8 intents in `data/reply_policy.txt`, drafts policy-compliant replies for 10 selected messages (covering all 8 intents), validates policy guardrails automatically, and calculates exact per-1,000-message API cost from observed token usage.
 

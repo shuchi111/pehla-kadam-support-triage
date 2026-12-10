@@ -1,4 +1,4 @@
-# Beep Hiring Task — Implementation Plan (`plan.md`)
+# Implementation Plan (`plan.md`)
 
 **Task:** Automate first-pass WhatsApp support triage for *Pehla Kadam* (fictional edtech)  
 **Input Files:** `support_messages_200.csv` (200 Hinglish/English messages), `reply_policy.txt` (8 intents + 7 reply rules)  

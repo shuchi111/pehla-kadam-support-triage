@@ -67,12 +67,10 @@ DRAFT_MESSAGE_IDS = [
 BATCH_SIZE = 20
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 
-# Groq published pricing (USD per 1M tokens)
+# Groq published pricing (USD per 1M tokens), verified at https://console.groq.com/docs/models
 MODEL_PRICING_PER_1M: dict[str, dict[str, float]] = {
-    "llama-3.3-70b-versatile": {"input": 0.59, "output": 0.79},
-    "llama-3.1-8b-instant": {"input": 0.05, "output": 0.08},
-    "openai/gpt-oss-120b": {"input": 0.15, "output": 0.60},
-    "openai/gpt-oss-20b": {"input": 0.075, "output": 0.30},
+    "openai/gpt-oss-120b": {"input": 0.33, "output": 0.71},
+    "openai/gpt-oss-20b": {"input": 0.17, "output": 0.36},
 }
 
 # ---------------------------------------------------------------------------
@@ -162,6 +160,36 @@ class UsageTracker:
 # Validation Helpers
 # ---------------------------------------------------------------------------
 
+HINGLISH_MARKERS = {
+    "kya", "nahi", "hai", "hain", "ka", "ke", "ki", "ko", "se", "pe", "mein", "aap", "aapko",
+    "aapne", "kripya", "bhai", "milega", "milegi", "jayega", "ghante", "ke liye", "karein",
+    "batayein", "bhejein", "toh", "taaki", "saken", "kar", "liye", "mat", "hum", "chahiye",
+    "lag", "sakte", "dikkat", "maaf", "kijiye", "namaste", "paisa", "kat", "mil",
+}
+CUSTOMER_HINGLISH_MARKERS = {
+    "nahi", "mat", "milega", "milegi", "kat", "paisa", "bhai", "chahiye", "kya", "hai", "hain",
+    "otp", "liye", "bhejo", "baar", "kab", "mehenga", "itna", "kyun", "khul", "pe", "ke", "ka",
+    "ki", "raha", "karte", "hota", "gaya", "ghante", "aa", "mil",
+}
+
+
+def _tokens(text: str) -> list[str]:
+    return re.findall(r"[a-z]+", text.lower())
+
+
+def is_hinglish(text: str) -> bool:
+    """True if the customer message contains Hinglish marker words."""
+    lower = " ".join(_tokens(text))
+    return any(
+        (f" {marker} " in f" {lower} ") for marker in CUSTOMER_HINGLISH_MARKERS
+    )
+
+
+def hinglish_marker_count(text: str) -> int:
+    lower = " ".join(_tokens(text))
+    return sum(1 for marker in HINGLISH_MARKERS if f" {marker} " in f" {lower} ")
+
+
 EMOJI_PATTERN = re.compile(
     "["
     "\U0001F300-\U0001F9FF"
@@ -173,7 +201,7 @@ EMOJI_PATTERN = re.compile(
 )
 
 
-def validate_reply(intent: str, reply: str) -> list[str]:
+def validate_reply(intent: str, reply: str, customer_message: str = "") -> list[str]:
     errors: list[str] = []
     cleaned = reply.strip()
     if not cleaned:
@@ -187,6 +215,10 @@ def validate_reply(intent: str, reply: str) -> list[str]:
     if EMOJI_PATTERN.search(cleaned):
         errors.append("Reply contains emojis (must have zero emojis).")
 
+    # Rule 7: Hinglish customer must get a Hinglish reply (heuristic: count Hinglish marker words)
+    if customer_message and is_hinglish(customer_message) and hinglish_marker_count(cleaned) < 2:
+        errors.append("Customer wrote Hinglish, so the reply must be in Hinglish (use natural Hinglish words like kya, aap, kripya, hai, nahi, milega).")
+
     if intent == "stop_messages":
         if "\n" in cleaned or "\r" in cleaned:
             errors.append("stop_messages reply must be strictly one line.")
@@ -194,7 +226,7 @@ def validate_reply(intent: str, reply: str) -> list[str]:
             errors.append(f"stop_messages reply is too long ({len(words)} words); must be one concise line.")
 
     if intent == "payment_failed":
-        lower = cleaned.lower()
+        lower = re.sub(r"[\u2010-\u2015]", "-", cleaned).lower()
         if "upi" not in lower:
             errors.append("payment_failed reply must ask for the UPI transaction ID.")
         if "5-7" not in lower and "5 to 7" not in lower:
@@ -325,7 +357,7 @@ def draft_reply(
         raw = resp.choices[0].message.content or "{}"
         parsed = json.loads(raw)
         reply = str(parsed.get("draft_reply", "")).strip()
-        errors = validate_reply(intent, reply)
+        errors = validate_reply(intent, reply, message)
         if not errors:
             return reply
 
@@ -359,7 +391,7 @@ def write_cost_report(
     intent_counts: Counter[str],
     drafts: list[tuple[str, str, str, str]],
 ) -> str:
-    pricing = MODEL_PRICING_PER_1M.get(model, {"input": 0.59, "output": 0.79})
+    pricing = MODEL_PRICING_PER_1M[model]
     in_rate = pricing["input"]
     out_rate = pricing["output"]
 

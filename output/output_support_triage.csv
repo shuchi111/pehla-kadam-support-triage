@@ -2,15 +2,15 @@ message_id,intent,draft_reply
 M001,price_question,
 M002,job_guarantee_question,"We don’t provide any placement guarantee. Our courses focus on building relevant skills, offering a certificate and ample practice to help you pursue job opportunities on your own."
 M003,price_question,
-M004,stop_messages,You have been unsubscribed from messages.
-M005,certificate_not_received,"Congrats on passing the test! Certificate aapko 24 ghante ke andar mil jayega. Agar name correction chahiye toh 48 ghante lag sakte hain. Any other help needed, let us know."
-M006,login_issue,"Namaste, OTP na aane ki dikkat ke liye maaf kijiye. Kripya apna registered phone number ya email aur OTP error ka screenshot bhejenge, taaki hamari team turant check kar sake."
+M004,stop_messages,Aapke messages ab band kar diye gaye hain.
+M005,certificate_not_received,Congrats! Certificate aapko test pass karne ke 24 ghante ke andar mil jayega. Agar name correction chahiye to 48 ghante lagenge. Kisi bhi issue ke liye batayein.
+M006,login_issue,"Namaste, OTP issue ke liye kripya apna registered phone number ya email aur screenshot share karein, taki hamari team check kar sake. Dhanyavaad."
 M007,stop_messages,
 M008,price_question,
 M009,stop_messages,
-M010,payment_failed,"Sir, payment debited hone par auto‑reversal within 5‑7 working days hota hai, instant refund nahi milta. Kripya apna UPI transaction ID share karein, taki hum aage check kar saken."
+M010,payment_failed,"Sir, payment debited hone par auto-reversal 5‑7 working days mein hota hai. Kripya apna UPI transaction ID share karein, taki hum aage check kar saken."
 M011,login_issue,
-M012,refund_request,"Bhai, agar aapne course ka 30% se kam dekha hai to 7 din ke andar full refund mil jayega. Kripya batayein aapne kitna content dekha hai aur purchase ka receipt share karein, taki hum aage process kar saken."
+M012,refund_request,"Bhai, 7 din ke andar aur course ka 30% se kam dekhne par full refund milta hai. Agar aapne zyada dekha hai to refund nahi, lekin aap dusra course switch kar sakte hain. Aapka purchase ID aur watch percentage share karenge?"
 M013,certificate_not_received,
 M014,login_issue,
 M015,stop_messages,
@@ -18,11 +18,11 @@ M016,refund_request,
 M017,payment_failed,
 M018,payment_failed,
 M019,login_issue,
-M020,price_question,"Our courses are priced at Rs 249 each and the Data Analytics Pro at Rs 1,499. Currently we do not have any discount codes or EMI options available."
+M020,price_question,"Our courses are priced at Rs 249 each and the Data Analytics Pro at Rs 1,499. We don’t have any discount codes or EMI options available at the moment."
 M021,price_question,
 M022,job_guarantee_question,
 M023,refund_request,
-M024,price_question,"Hi, Data Analytics Pro ka price Rs 1499 hai, lekin EMI option ya discount codes abhi available nahi hain."
+M024,price_question,"Hi, Data Analytics Pro ka price Rs 1,499 hai aur EMI ka option available nahi hai. Aap direct payment kar sakte hain. Agar koi aur query ho to batayein."
 M025,price_question,
 M026,certificate_not_received,
 M027,price_question,
@@ -59,7 +59,7 @@ M057,certificate_not_received,
 M058,stop_messages,
 M059,refund_request,
 M060,refund_request,
-M061,course_access,"Hello, we’re sorry module 3 is locked. Please share your registered phone number or email and a screenshot of the issue so we can investigate and restore access promptly."
+M061,course_access,"Hi, sorry to hear module 3 is locked. Please share your registered phone number or email and a screenshot of the issue so we can investigate and restore access promptly."
 M062,price_question,
 M063,certificate_not_received,
 M064,stop_messages,
@@ -112,7 +112,7 @@ M110,stop_messages,
 M111,certificate_not_received,
 M112,refund_request,
 M113,course_access,
-M114,refund_request,"We can process a full refund within 7 days if you have watched less than 30% of the course. Please let us know how much of the course you have completed, and we’ll guide you further. If you prefer, we can also switch you to another course."
+M114,refund_request,"We can process a full refund within 7 days if you have watched less than 30% of the course. Could you let us know how much of the course you have completed? If over 30%, we can offer a course switch instead."
 M115,job_guarantee_question,
 M116,refund_request,
 M117,payment_failed,

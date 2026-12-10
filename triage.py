@@ -31,10 +31,12 @@ from groq import Groq
 # ---------------------------------------------------------------------------
 
 BASE_DIR = Path(__file__).resolve().parent
-INPUT_CSV = BASE_DIR / "support_messages_200.csv"
-POLICY_FILE = BASE_DIR / "reply_policy.txt"
-OUTPUT_CSV = BASE_DIR / "output_support_triage.csv"
-COST_REPORT_MD = BASE_DIR / "cost_report.md"
+DATA_DIR = BASE_DIR / "data"
+OUTPUT_DIR = BASE_DIR / "output"
+INPUT_CSV = DATA_DIR / "support_messages_200.csv"
+POLICY_FILE = DATA_DIR / "reply_policy.txt"
+OUTPUT_CSV = OUTPUT_DIR / "output_support_triage.csv"
+COST_REPORT_MD = OUTPUT_DIR / "cost_report.md"
 
 ALLOWED_INTENTS = [
     "payment_failed",
@@ -496,6 +498,7 @@ def main() -> None:
         print(f"  Drafted {mid} ({intent}, {len(reply.split())} words)")
 
     # 4. Write output_support_triage.csv
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     with OUTPUT_CSV.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["message_id", "intent", "draft_reply"])
         writer.writeheader()
